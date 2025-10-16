@@ -28,6 +28,7 @@ class BecomeAgent extends Model
         'state',
         'zipcode',
         'recruiter',
+        'status',
     ];
 
     /**

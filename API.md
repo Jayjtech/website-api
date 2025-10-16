@@ -79,6 +79,7 @@ Creates a coverage request and emails the operations team.
 - `state` (string, required)
 - `coverage_type` (string, required)
 - `preferred_time` (string, optional)
+- `status` (string, response only; defaults to `new`)
 
 **Sample request**
 ```bash
@@ -98,6 +99,14 @@ curl -X POST https://example.com/api/coverage-request \
 
 ### GET /api/coverage-requests
 Returns the newest coverage requests first. Each item includes `id`, payload fields, and timestamps.
+
+### PATCH /api/coverage-requests/{id}/status
+Updates a coverage request status.
+
+**Body fields**
+- `status` (string, required; one of `new`, `processed`, `rejected`)
+
+**Success response**: HTTP 200 with the refreshed record.
 
 ---
 
@@ -135,11 +144,20 @@ Registers an agent application. The applicant receives a confirmation email.
 - `state` (string, required)
 - `zipcode` (string, required)
 - `recruiter` (string, optional)
+- `status` (string, response only; defaults to `new`)
 
 **Response**: HTTP 201 with stored record (`password` excluded).
 
 ### GET /api/become-an-agent
 Lists agent applications newest-first.
+
+### PATCH /api/become-an-agent/{id}/status
+Updates an agent application status.
+
+**Body fields**
+- `status` (string, required; one of `new`, `processed`, `rejected`)
+
+**Success response**: HTTP 200 with the refreshed record.
 
 ---
 
@@ -162,4 +180,3 @@ The following commented routes exist but are currently disabled in `routes/api.p
 
 ## Testing
 - Run `php artisan test` after integrating changes to ensure baseline feature tests still pass.
-

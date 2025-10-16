@@ -10,11 +10,14 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class BecomeAgentController extends Controller
 {
     use MailSender;
+
+    private const ALLOWED_STATUSES = ['new', 'processed', 'rejected'];
 
     public function store(Request $request)
     {
@@ -55,6 +58,7 @@ class BecomeAgentController extends Controller
                 'state' => $validated['state'],
                 'zipcode' => $validated['zipcode'],
                 'recruiter' => $validated['recruiter'] ?? null,
+                'status' => 'new',
             ]);
 
             DB::commit();
@@ -105,6 +109,21 @@ class BecomeAgentController extends Controller
         return response()->json([
             'status' => 'success',
             'data' => $agents,
+        ]);
+    }
+
+    public function updateStatus(Request $request, BecomeAgent $becomeAgent)
+    {
+        $validated = $request->validate([
+            'status' => ['required', Rule::in(self::ALLOWED_STATUSES)],
+        ]);
+
+        $becomeAgent->update(['status' => $validated['status']]);
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $becomeAgent->fresh(),
+            'message' => 'Status updated successfully.',
         ]);
     }
 }

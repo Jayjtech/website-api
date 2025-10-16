@@ -12,7 +12,7 @@ use Illuminate\Validation\ValidationException;
 
 class AdminAuthController extends Controller
 {
-    private const TOKEN_TTL_SECONDS = 3600;
+    private const TOKEN_TTL_SECONDS = 60 * 60 * 24 * 7;
 
     public function login(Request $request)
     {

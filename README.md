@@ -80,10 +80,12 @@ A detailed endpoint-by-endpoint guide (request payloads, responses, auth flow) l
 | ------ | ------------------------------- | ------------------------------------------ |
 | POST   | `/api/coverage-request`         | Store coverage request & notify company    |
 | GET    | `/api/coverage-requests`        | List coverage requests (newest first)      |
+| PATCH  | `/api/coverage-requests/{id}/status` | Update coverage request status             |
 | POST   | `/api/contact`                  | Store contact message & email sender       |
 | GET    | `/api/contact-messages`         | List contact messages                      |
 | POST   | `/api/become-an-agent`          | Submit agent application & email applicant |
 | GET    | `/api/become-an-agent`          | List agent applications                    |
+| PATCH  | `/api/become-an-agent/{id}/status` | Update agent application status            |
 | POST   | `/api/subscribe-to-newsletters` | Create newsletter subscription             |
 | POST   | `/api/admin/login`              | Issue JWT for admin                        |
 | POST   | `/api/admin/reset-password`     | Update admin password (JWT required)       |

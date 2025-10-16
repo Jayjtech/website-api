@@ -19,5 +19,6 @@ class CoverageRequest extends Model
         'state',
         'coverage_type',
         'preferred_time',
+        'status',
     ];
 }

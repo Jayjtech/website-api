@@ -32,9 +32,11 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::post('/subscribe-to-newsletters', [GetStartedController::class, 'subscribeToNewsletter']);
 Route::post('/coverage-request', [CoverageRequestController::class, 'store']);
 Route::get('/coverage-requests', [CoverageRequestController::class, 'index']);
+Route::patch('/coverage-requests/{coverageRequest}/status', [CoverageRequestController::class, 'updateStatus']);
 Route::post('/contact', [ContactMessageController::class, 'store']);
 Route::get('/contact-messages', [ContactMessageController::class, 'index']);
 Route::post('/become-an-agent', [BecomeAgentController::class, 'store']);
 Route::get('/become-an-agent', [BecomeAgentController::class, 'index']);
+Route::patch('/become-an-agent/{becomeAgent}/status', [BecomeAgentController::class, 'updateStatus']);
 Route::post('/admin/login', [AdminAuthController::class, 'login']);
 Route::post('/admin/reset-password', [AdminAuthController::class, 'resetPassword']);

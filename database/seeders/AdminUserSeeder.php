@@ -15,7 +15,7 @@ class AdminUserSeeder extends Seeder
      */
     public function run()
     {
-        $email = env('ADMIN_EMAIL', 'admin@wct.com');
+        $email = env('ADMIN_EMAIL', 'king@wealthcreationtunnel.com');
         $password = env('ADMIN_PASSWORD', 'Admin@123456');
 
         User::updateOrCreate(

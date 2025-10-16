@@ -9,11 +9,14 @@ use App\Traits\MailSender;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class CoverageRequestController extends Controller
 {
     use MailSender;
+
+    private const ALLOWED_STATUSES = ['new', 'processed', 'rejected'];
 
     public function store(Request $request)
     {
@@ -36,6 +39,7 @@ class CoverageRequestController extends Controller
                 'state' => $validated['state'],
                 'coverage_type' => $validated['coverage_type'],
                 'preferred_time' => $validated['preferred_time'] ?? null,
+                'status' => 'new',
             ]);
 
             DB::commit();
@@ -83,6 +87,21 @@ class CoverageRequestController extends Controller
         return response()->json([
             'status' => 'success',
             'data' => $requests,
+        ]);
+    }
+
+    public function updateStatus(Request $request, CoverageRequest $coverageRequest)
+    {
+        $validated = $request->validate([
+            'status' => ['required', Rule::in(self::ALLOWED_STATUSES)],
+        ]);
+
+        $coverageRequest->update(['status' => $validated['status']]);
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $coverageRequest->fresh(),
+            'message' => 'Status updated successfully.',
         ]);
     }
 }
